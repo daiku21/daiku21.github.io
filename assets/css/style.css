@@ -1,45 +1,143 @@
-/* 📁 assets/css/style.css：換配色只改 :root */
+/* 📁 assets/css/style.css：恐怖模擬終端機風格（換配色只改 :root） */
 :root {
-  --bg-page: #f8fafc;
-  --bg-hero: #0f172a;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --text-on-hero: #f8fafc;
-  --accent-main: #2563eb;
+  --bg-page: #050505;        /* 極深黑背景 */
+  --bg-hero: #0d0d0d;        /* 頁首深灰黑 */
+  --text-main: #d1d5db;      /* 偏冷的灰白文字 */
+  --text-muted: #6b7280;     /* 暗灰輔助文字 */
+  --text-on-hero: #f3f4f6;   /* 標題亮白 */
+  --accent-main: #dc2626;    /* 警戒血紅 */
+  --accent-glow: rgba(220, 38, 38, 0.45);
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  /* 改用等寬字體（搭配中文字體），營造終端機／檔案紀錄感 */
+  font-family: "Courier New", Courier, "Noto Sans TC", monospace;
   background-color: var(--bg-page);
   color: var(--text-main);
-  line-height: 1.7;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  min-height: 100vh;
+}
+
+/* 老舊監視器 CRT 掃描線濾鏡（不會擋到點擊） */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 999;
 }
 
 .hero {
-  padding: 64px 24px 48px;
+  padding: 72px 24px 56px;
   text-align: center;
-  background-color: var(--bg-hero);
+  background: radial-gradient(circle at center, #1a0505 0%, var(--bg-hero) 70%);
   color: var(--text-on-hero);
+  border-bottom: 1px solid #2b0f0f;
 }
-.hero h1 { margin: 0; font-size: 40px; }
-.intro { margin: 8px 0 24px; opacity: 0.85; }
 
+.hero h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 12px var(--accent-glow);
+  animation: glitch 4s infinite;
+}
+
+.intro {
+  margin: 12px 0 28px;
+  color: #9ca3af;
+  opacity: 0.9;
+}
+
+/* 銳利警告風按鈕 */
 .copy-btn {
-  padding: 8px 20px;
-  border: 0;
-  border-radius: 999px;
+  padding: 10px 24px;
+  border: 1px solid var(--accent-main);
+  border-radius: 2px;
+  background-color: transparent;
+  color: var(--accent-main);
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.copy-btn:hover {
   background-color: var(--accent-main);
   color: #ffffff;
-  font-size: 16px;
-  cursor: pointer;
+  box-shadow: 0 0 16px var(--accent-glow);
 }
 
-main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
-.note { color: var(--text-muted); }
-footer { padding: 24px; text-align: center; color: var(--text-muted); font-size: 14px; }
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 16px 56px;
+}
+
+/* 區塊標題前加上警戒小標記 */
+main h2 {
+  font-size: 20px;
+  color: var(--text-on-hero);
+  border-left: 3px solid var(--accent-main);
+  padding-left: 12px;
+  margin-top: 36px;
+  letter-spacing: 0.1em;
+}
+
+main section p {
+  color: var(--text-main);
+}
+
+/* 封存檔案提示框 */
+.note {
+  color: var(--accent-main);
+  background-color: rgba(220, 38, 38, 0.06);
+  border: 1px dashed rgba(220, 38, 38, 0.35);
+  padding: 12px 16px;
+  display: inline-block;
+  font-size: 14px;
+}
+
+footer {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  border-top: 1px solid #1f1f1f;
+  letter-spacing: 0.1em;
+}
+
+/* 標題偶發性訊號故障動畫 */
+@keyframes glitch {
+  0%, 92%, 100% {
+    text-shadow: 0 0 10px var(--accent-glow);
+    transform: translate(0);
+  }
+  93% {
+    text-shadow: -3px 0 #ff0033, 3px 0 #00ffff;
+    transform: translate(-1px, 1px);
+  }
+  94% {
+    text-shadow: 3px 0 #ff0033, -2px 0 #00ffff;
+    transform: translate(1px, -1px);
+  }
+  95% {
+    text-shadow: 0 0 10px var(--accent-glow);
+    transform: translate(0);
+  }
+}
 
 @media (max-width: 767px) {
-  .hero { padding: 48px 16px 32px; }
-  .hero h1 { font-size: 30px; }
+  .hero { padding: 52px 16px 36px; }
+  .hero h1 { font-size: 28px; }
 }
