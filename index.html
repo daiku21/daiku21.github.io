@@ -1,49 +1,232 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <!-- ═══【1】基本設定（不用改） ═══ -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- ═══【2】分頁標題＋搜尋結果的說明 ═══ -->
-  <title>【大卡車】｜異常觀測與恐怖模擬</title> <!-- ✏️ -->
-  <meta name="description" content="歡迎進入模擬環境。在這裡，我們觀察你的恐懼反應，並將其轉化為互動體驗。"> <!-- ✏️ -->
-
-  <!-- ═══【3】分享預覽名片（Part 2 再介紹） ═══ -->
-  <meta property="og:title" content="【你的名字】｜異常觀測與恐怖模擬"> <!-- ✏️ -->
-  <meta property="og:description" content="系統偵測到未授權的訪客。請確認你的螢幕後方沒有其他人，再繼續瀏覽。"> <!-- ✏️ -->
+  <title>大卡車｜OBSERVATION TERMINAL</title>
+  <meta name="description" content="個人觀測檔案。系統正在確認訪客身分。">
+  <meta property="og:title" content="大卡車｜OBSERVATION TERMINAL">
+  <meta property="og:description" content="UNAUTHORIZED SIGNAL DETECTED.">
   <meta property="og:image" content="https://placehold.co/1200x630/0a0a0a/ff0033/png?text=SIGNAL+LOST">
-  <meta property="og:url" content="https://【帳號】.github.io/"> <!-- ✏️ -->
   <meta property="og:type" content="website">
 
-  <!-- ═══【4】分頁小圖示（換成符合主題的眼睛或警告符號） ═══ -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👁️</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◉</text></svg>">
 
-  <!-- ═══【5】載入樣式和程式 ═══ -->
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
 </head>
+
 <body>
-  <!-- ═══【6】頁首：名字、介紹、複製按鈕 ═══ -->
-  <header class="hero">
-    <h1>【大卡車】</h1> <!-- ✏️ -->
-    <p class="intro">專注於恐怖模擬與互動敘事——測試你的理智底線，直到系統崩潰。</p> <!-- ✏️ -->
-    <button type="button" id="copy-btn" class="copy-btn">複製這份異常紀錄</button>
+
+  <!-- 背景裝飾 -->
+  <div class="scanline"></div>
+  <div id="dark" hidden></div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <span>OBSERVATION TERMINAL</span>
+    <span id="system-status">● SYSTEM ONLINE</span>
   </header>
 
-  <!-- ═══【7】主要內容：關於我、期末作品集 ═══ -->
+  <!-- HERO -->
+  <section class="hero">
+    <div class="system-tag">PERSONAL DATA ARCHIVE // 001</div>
+
+    <h1 id="main-title" data-text="BIG TRUCK">BIG TRUCK</h1>
+
+    <p class="intro">
+      AN INDIVIDUAL UNDER OBSERVATION.
+    </p>
+
+    <div class="hero-info">
+      <span>FILE NO. 001-K</span>
+      <span>STATUS: <span class="green">ACTIVE</span></span>
+      <span>ACCESS LEVEL: PUBLIC</span>
+    </div>
+
+    <button id="initialize-btn" class="main-btn">
+      [ INITIALIZE SYSTEM ]
+    </button>
+
+    <div id="loading-area" hidden>
+      <div class="loading-track">
+        <div id="loading-bar"></div>
+      </div>
+      <p id="loading-text">INITIALIZING...</p>
+    </div>
+  </section>
+
   <main>
-    <section id="portfolio">
-      <h2>瀏覽守則</h2>
-      <p class="note">
-        1. 請在光線充足的環境下閱覽此頁面。<br>
-        2. 若畫面出現異常閃爍或重複文字，請勿試圖重新整理。<br>
-        3. 系統不會主動播放聲音，若你聽見任何低語，請立即關閉分頁。
+
+    <!-- SYSTEM LOG -->
+    <section class="panel">
+      <div class="panel-heading">
+        <span>01 // SYSTEM LOG</span>
+        <span class="red">● RECORDING</span>
+      </div>
+
+      <div id="terminal">
+        <p>[SYSTEM] Observation terminal initialized.</p>
+        <p>[SYSTEM] Waiting for user input...</p>
+        <p>[SYSTEM] Connection established.</p>
+      </div>
+    </section>
+
+    <!-- PERSONAL FILE -->
+    <section class="panel">
+      <div class="panel-heading">
+        <span>02 // PERSONAL FILE</span>
+        <span>CONFIDENTIAL</span>
+      </div>
+
+      <button id="profile-btn" class="menu-btn">
+        + ACCESS PERSONAL FILE
+      </button>
+
+      <div id="profile-content" hidden>
+        <div class="profile-card">
+          <div class="profile-image">
+            <span>NO IMAGE</span>
+            <small>SUBJECT_001</small>
+          </div>
+
+          <div class="profile-data">
+            <p>NAME：大卡車</p>
+            <p>OCCUPATION：MULTIMEDIA STUDENT</p>
+            <p>FIELD：ANIMATION / ILLUSTRATION</p>
+            <p>INTEREST：CHARACTER DESIGN</p>
+            <p>STATUS：ACTIVE</p>
+            <p>THREAT LEVEL：UNDETERMINED</p>
+          </div>
+        </div>
+
+        <h3>ABOUT THE SUBJECT</h3>
+        <p>
+          一名對角色設計、動畫及故事敘事感興趣的多媒體創作者。
+          喜歡創造角色、構築世界觀，並透過不同形式的創作表達想法。
+        </p>
+
+        <p class="warning-text">
+          [WARNING] 某些個人資料可能已遭到修改。
+        </p>
+      </div>
+    </section>
+
+    <!-- UNKNOWN SIGNAL -->
+    <section class="panel">
+      <div class="panel-heading">
+        <span>03 // UNKNOWN SIGNAL</span>
+        <span class="red">UNIDENTIFIED</span>
+      </div>
+
+      <p>接收來自未知來源的訊號。</p>
+
+      <button id="signal-btn" class="menu-btn">
+        [ RECEIVE SIGNAL ]
+      </button>
+
+      <div id="signal-content" class="signal-box">
+        <p>NO SIGNAL DETECTED.</p>
+      </div>
+    </section>
+
+    <!-- ACCESS DENIED -->
+    <section class="panel">
+      <div class="panel-heading">
+        <span>04 // RESTRICTED AREA</span>
+        <span class="red">RESTRICTED</span>
+      </div>
+
+      <p>此區域需要更高的存取權限。</p>
+
+      <button id="access-btn" class="menu-btn danger-btn">
+        [ REQUEST ACCESS ]
+      </button>
+    </section>
+
+    <!-- HIDDEN AREA -->
+    <section class="panel hidden-panel">
+      <div class="panel-heading">
+        <span>05 // UNKNOWN</span>
+        <span>???</span>
+      </div>
+
+      <p>系統內存在一個無法辨識的資料節點。</p>
+
+      <button id="secret-btn" class="menu-btn secret-btn" hidden>
+        [ ??? ]
+      </button>
+
+      <div id="secret-content" hidden>
+        <p class="glitch-text">
+          YOU WERE NOT SUPPOSED TO FIND THIS.
+        </p>
+        <p>你一直在尋找這個檔案。</p>
+        <p>但你有沒有想過，究竟是誰讓你找到它的？</p>
+        <p class="red">STOP LOOKING AT THE SCREEN.</p>
+      </div>
+    </section>
+
+    <!-- EXTRA INTERACTION -->
+    <section class="panel">
+      <div class="panel-heading">
+        <span>06 // CONTROL PANEL</span>
+        <span>USER INPUT</span>
+      </div>
+
+      <div class="actions">
+        <button id="alone-btn" class="menu-btn">
+          AM I ALONE?
+        </button>
+
+        <button id="no-btn" class="menu-btn">
+          DO NOT PRESS
+        </button>
+
+        <button id="light-btn" class="menu-btn" aria-pressed="false">
+          TURN OFF LIGHT
+        </button>
+
+        <button id="copy-btn" class="menu-btn">
+          COPY RECORD
+        </button>
+      </div>
+
+      <p id="log" aria-live="polite">
+        SYSTEM AWAITING INPUT...
       </p>
     </section>
+
   </main>
 
-  <!-- ═══【8】頁尾：年份由 main.js 自動填 ═══ -->
-  <footer>© <span id="year"></span> 觀測終端機</footer>
+  <!-- FOOTER -->
+  <footer>
+    <p>OBSERVATION TERMINAL // <span id="year"></span></p>
+    <p>ALL ACTIVITIES ARE BEING RECORDED.</p>
+    <p class="footer-warning">PLEASE DO NOT LOOK BEHIND YOU.</p>
+  </footer>
+
+  <!-- ACCESS DENIED POPUP -->
+  <div id="error-modal" class="modal" hidden>
+    <div class="modal-window">
+      <div class="modal-heading">
+        SYSTEM ERROR
+        <span>×</span>
+      </div>
+
+      <h2 class="red">ACCESS DENIED</h2>
+
+      <p id="error-message">
+        UNAUTHORIZED ACCESS DETECTED.
+      </p>
+
+      <button id="close-modal" class="menu-btn">
+        [ CLOSE ]
+      </button>
+    </div>
+  </div>
+
 </body>
 </html>
