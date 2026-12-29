@@ -141,3 +141,25 @@ footer {
   .hero { padding: 52px 16px 36px; }
   .hero h1 { font-size: 28px; }
 }
+/* 貼在 style.css 最下面 */
+.file { margin-bottom: 20px; border: 1px dashed rgba(220,38,38,.35); padding: 12px 16px; }
+.file summary { cursor: pointer; color: var(--accent-main); }
+.redacted { background: var(--text-main); color: transparent; }
+.redacted:hover, .redacted:focus { background: transparent; color: var(--accent-main); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.copy-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.copy-btn:hover { animation: glitch-btn .3s steps(2) 1; }
+#quit-btn { position: relative; }
+#log { min-height: 1.8em; color: var(--accent-main); }
+/* 手電筒：蓋住畫面但不擋點擊 */
+#dark {
+  position: fixed; inset: 0; z-index: 998; pointer-events: none;
+  background: radial-gradient(circle at var(--x,50%) var(--y,50%), transparent 60px, #000 180px);
+}
+#light-btn[aria-pressed="true"] { position: fixed; right: 16px; bottom: 16px; z-index: 1000; background: #000; }
+@keyframes glitch-btn {
+  50% { transform: translate(-2px,1px); text-shadow: 2px 0 #00ffff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .copy-btn:hover { animation: none; }
+}
